@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>📊 Model Results - Telecom Churn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Model Evaluation Results</h1>
+            <p class="tagline">Compare performance across trained models</p>
+        </header>
+        
+
+        <table class="metrics-table">
+            <thead>
+                <tr>
+                    <th>Model</th>
+                    <th>Accuracy</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>F1 Score</th>
+                    <th>ROC-AUC</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in metrics %}
+                <tr>
+                    <td>{{ m['model'] }}</td>
+                    <td>{{ "%.3f"|format(m['accuracy']) }}</td>
+                    <td>{{ "%.3f"|format(m['precision']) }}</td>
+                    <td>{{ "%.3f"|format(m['recall']) }}</td>
+                    <td>{{ "%.3f"|format(m['f1']) }}</td>
+                    <td>{{ "%.3f"|format(m['roc_auc']) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <footer>
+            <a href="{{ url_for('index') }}">⬅ Back to Home</a>
+            <p>Built with ❤️ by Mubasshir Ahmed</p>
+        </footer>
+    </div>
+</body>
+</html>
